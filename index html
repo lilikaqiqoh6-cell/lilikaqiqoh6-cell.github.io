@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PETISWIL | Tebal Siwilnya, Nendang Petisnya!</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf0;
+            color: #3d2418;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(70, 36, 20, 0.96);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: #ffd166;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            background:
+                linear-gradient(rgba(61,36,24,0.72), rgba(61,36,24,0.72)),
+                linear-gradient(135deg, #7b3f00, #c46b16, #f2b84b);
+        }
+
+        .hero-content {
+            max-width: 850px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 10vw, 100px);
+            color: #ffd166;
+            margin-bottom: 10px;
+            text-shadow: 4px 4px #3d2418;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 4vw, 35px);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffd166;
+            color: #3d2418;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            background: white;
+        }
+
+        /* SECTION */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            color: #6b3518;
+            margin-bottom: 45px;
+        }
+
+        /* ABOUT */
+        .about {
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #c45d16;
+            font-weight: bold;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #8a461d;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        /* PRODUK */
+        .product {
+            background: #f8e3bd;
+        }
+
+        .product-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .product-image {
+            background: #7a3e19;
+            min-height: 350px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-info h3 {
+            font-size: 35px;
+            color: #743613;
+            margin-bottom: 20px;
+        }
+
+        .product-info p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: bold;
+            color: #c44f0d;
+            margin: 20px 0;
+        }
+
+        /* KEUNIKAN */
+        .unique {
+            background: #fffaf0;
+        }
+
+        /* PESAN */
+        .order {
+            background: linear-gradient(135deg, #6e3216, #a9541d);
+            color: white;
+            text-align: center;
+        }
+
+        .order h2 {
+            color: #ffd166;
+        }
+
+        .order p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #32180d;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer strong {
+            color: #ffd166;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            nav {
+                padding: 12px 5%;
+            }
+
+            nav ul {
+                gap: 10px;
+                font-size: 12px;
+            }
+
+            .product-box {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">🌶️ PETISWIL</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#keunikan">Keunikan</a></li>
+            <li><a href="#pesan">Pesan</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <h1>PETISWIL</h1>
+
+            <h2>Tebal Siwilnya, Nendang Petisnya!</h2>
+
+            <p>
+                Sensasi siwil goreng yang tebal dan lembut,
+                dipadukan dengan petis dan sambal yang menggugah selera.
+                Sederhana, unik, dan bikin ingin nambah!
+            </p>
+
+            <a href="#produk" class="btn">🍽️ Lihat Produk</a>
+            <a href="#pesan" class="btn">🔥 Pesan Sekarang</a>
+
+        </div>
+    </section>
+
+
+    <!-- TENTANG -->
+    <section id="tentang">
+
+        <h2 class="section-title">✨ Tentang PETISWIL</h2>
+
+        <div class="about">
+
+            <p>
+                <span class="highlight">PETISWIL</span> merupakan inovasi
+                makanan berbahan dasar siwil goreng yang disajikan dengan
+                perpaduan petis dan saus cabai.
+            </p>
+
+            <br>
+
+            <p>
+                Berbeda dengan makanan ringan yang dibuat sangat renyah,
+                PETISWIL memiliki potongan siwil yang lebih tebal sehingga
+                menghasilkan tekstur yang khas dan mengenyangkan.
+            </p>
+
+            <br>
+
+            <p>
+                PETISWIL hadir sebagai jajanan dengan cita rasa khas yang
+                cocok dinikmati oleh pelajar, keluarga, maupun pecinta
+                makanan bercita rasa gurih dan pedas.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- KEUNGGULAN -->
+    <section class="unique" id="keunikan">
+
+        <h2 class="section-title">💛 Kenapa PETISWIL?</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🥢</div>
+                <h3>Siwil Tebal</h3>
+                <p>
+                    Potongan siwil dibuat lebih tebal sehingga
+                    mempunyai tekstur khas.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌶️</div>
+                <h3>Petis & Cabai</h3>
+                <p>
+                    Perpaduan petis dan saus cabai memberikan
+                    rasa gurih, manis, dan pedas.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🥒</div>
+                <h3>Pelengkap Timun</h3>
+                <p>
+                    Irisan timun memberikan kesegaran sebagai
+                    pelengkap saat menikmati PETISWIL.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">💰</div>
+                <h3>Harga Bersahabat</h3>
+                <p>
+                    Cocok menjadi jajanan pelajar dengan harga
+                    yang terjangkau.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUK -->
+    <section class="product" id="produk">
+
+        <h2 class="section-title">🍽️ Produk Kami</h2>
+
+        <div class="product-box">
+
+            <div class="product-image">
+                🍢🌶️🥒
+            </div>
+
+            <div class="product-info">
+
+                <h3>PETISWIL Original</h3>
+
+                <p>
+                    Siwil goreng dengan potongan tebal yang disajikan
+                    bersama petis dan saus cabai.
+                </p>
+
+                <p>
+                    Ditambah irisan timun sebagai pelengkap agar
+                    rasa semakin segar.
+                </p>
+
+                <div class="price">
+                    Mulai Rp3.000
+                </div>
+
+                <a href="#pesan" class="btn">
+                    Pesan PETISWIL
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- KEUNIKAN -->
+    <section>
+
+        <h2 class="section-title">🌟 Keunikan PETISWIL</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🔥</div>
+                <h3>Cita Rasa Berani</h3>
+                <p>
+                    Rasa gurih dan pedas menjadi kombinasi utama
+                    yang membuat PETISWIL berbeda.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🍴</div>
+                <h3>Cara Penyajian</h3>
+                <p>
+                    Siwil disajikan bersama petis, saus cabai,
+                    dan irisan timun.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">💡</div>
+                <h3>Inovatif</h3>
+                <p>
+                    Mengembangkan jajanan sederhana menjadi produk
+                    dengan identitas sendiri.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PESAN -->
+    <section class="order" id="pesan">
+
+        <h2 class="section-title">📲 Yuk, Coba PETISWIL!</h2>
+
+        <p>
+            Tebal siwilnya, nendang petisnya!
+            Jangan cuma penasaran—rasakan sendiri perpaduan
+            siwil, petis, cabai, dan timun dalam satu sajian.
+        </p>
+
+        <a href="https://wa.me/" class="btn">
+            💬 Hubungi Kami
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 <strong>PETISWIL</strong>
+        </p>
+
+        <p>
+            Tebal Siwilnya, Nendang Petisnya! 🌶️
+        </p>
+
+        <br>
+
+        <p>
+            Disusun oleh:
+            <strong>Asri Nur Aida • Lilik Aqiqoh • Zaitunah</strong>
+        </p>
+
+    </footer>
+
+</body>
+</html>
