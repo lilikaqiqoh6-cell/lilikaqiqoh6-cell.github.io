@@ -4,315 +4,572 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Aliqaa | One Taste, Endless Flavor</title>
-
-    <meta name="description" content="Aliqaa menghadirkan aneka makanan dengan berbagai varian rasa yang menggugah selera.">
+    <title>LILINOVA Food | One Taste, Endless Flavor</title>
+    <meta name="description" content="Pesan makanan favoritmu di LILINOVA Food. Banyak rasa, banyak kebahagiaan.">
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!-- NAVBAR -->
 <header class="header">
     <nav class="navbar">
-        <a href="#home" class="logo">lilinova<span>.</span></a>
+        <a href="#" class="logo" onclick="showHome()">aliqaa<span>.</span></a>
 
         <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#menu">Our Menu</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#home" onclick="showHome()">Home</a></li>
+            <li><a href="#menu" onclick="showHome()">Menu</a></li>
+            <li><a href="#about" onclick="showHome()">About</a></li>
+            <li><a href="#contact" onclick="showHome()">Contact</a></li>
         </ul>
 
-        <a href="#menu" class="nav-order">Order Now ↗</a>
+        <button class="cart-nav" onclick="showCart()">
+            🛒 Cart <span id="cart-count">0</span>
+        </button>
     </nav>
 </header>
 
 
-<!-- HERO -->
-<section class="hero" id="home">
+<!-- HALAMAN UTAMA -->
+<main id="home-page">
 
-    <div class="hero-content">
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">WELCOME TO LILINOVA FOOD</span>
 
-        <span class="eyebrow">WELCOME TO LILINOVA FOOD</span>
+            <h1>
+                A Little Spice,<br>
+                <span>A Lot of Happiness.</span>
+            </h1>
 
-        <h1>
-            A Little Spice,<br>
-            <span>A Lot of Happiness.</span>
-        </h1>
+            <p>
+                Nikmati kelezatan dalam setiap gigitan.
+                Dari rasa gurih hingga pedas yang menggoda,
+                semuanya hadir untuk membuat harimu lebih istimewa.
+            </p>
 
-        <p>
-            Nikmati kelezatan dalam setiap gigitan.
-            Dari rasa gurih hingga pedas yang menggoda,
-            semuanya hadir untuk membuat harimu lebih istimewa.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#menu" class="btn-primary">Explore Menu ↗</a>
-            <a href="#about" class="btn-secondary">Discover Us</a>
-        </div>
-
-        <div class="hero-note">
-            <span>✦</span>
-            Made with love, served with flavor.
-        </div>
-
-    </div>
-
-    <div class="hero-visual">
-        <div class="hero-image">
-            <img
-                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1000"
-                alt="Delicious food"
-            >
-        </div>
-
-        <div class="floating-label">
-            <span>🌶️</span>
-            <div>
-                <strong>Flavorful Bites</strong>
-                <small>Every bite matters</small>
-            </div>
-        </div>
-    </div>
-
-</section>
-
-
-<!-- MARQUEE -->
-<div class="marquee">
-    <div>
-        <span>DELICIOUS FOOD</span> ✦
-        <span>RICH FLAVORS</span> ✦
-        <span>MADE WITH LOVE</span> ✦
-        <span>DELICIOUS FOOD</span> ✦
-        <span>RICH FLAVORS</span> ✦
-    </div>
-</div>
-
-
-<!-- MENU -->
-<section class="menu-section" id="menu">
-
-    <div class="section-heading">
-        <span class="eyebrow">TASTE THE DIFFERENCE</span>
-        <h2>Our Special <span>Menu.</span></h2>
-        <p>Pilih rasa favoritmu dan nikmati kelezatannya!</p>
-    </div>
-
-    <div class="menu-grid">
-
-        <!-- PRODUCT 1 -->
-        <article class="food-card">
-            <div class="food-image">
-                <img
-                    src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700"
-                    alt="Spicy food"
-                >
-                <span class="food-tag">BEST SELLER</span>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Explore Menu ↗</a>
+                <button class="btn-secondary" onclick="showCart()">
+                    View My Cart →
+                </button>
             </div>
 
-            <div class="food-info">
-                <span class="food-category">SPICY SERIES</span>
-                <h3>Spicy Original</h3>
-                <p>Perpaduan rasa gurih dengan sensasi pedas yang nikmat.</p>
+            <div class="hero-note">
+                ✦ Made with love, served with flavor.
+            </div>
+        </div>
 
-                <div class="food-bottom">
-                    <strong>Rp15.000</strong>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Aliqaa%2C%20saya%20ingin%20pesan%20Spicy%20Original" class="order-btn">Order ↗</a>
+        <div class="hero-visual">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1000" alt="Aliqaa delicious food">
+            </div>
+
+            <div class="floating-label">
+                <span>🌶️</span>
+                <div>
+                    <strong>Flavorful Bites</strong>
+                    <small>Every bite matters</small>
                 </div>
             </div>
-        </article>
-
-
-        <!-- PRODUCT 2 -->
-        <article class="food-card">
-            <div class="food-image">
-                <img
-                    src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700"
-                    alt="Savory food"
-                >
-                <span class="food-tag gold-tag">FAVORITE</span>
-            </div>
-
-            <div class="food-info">
-                <span class="food-category">SAVORY SERIES</span>
-                <h3>Original Savory</h3>
-                <p>Rasa gurih yang lezat untuk menemani setiap suasana.</p>
-
-                <div class="food-bottom">
-                    <strong>Rp15.000</strong>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Aliqaa%2C%20saya%20ingin%20pesan%20Original%20Savory" class="order-btn">Order ↗</a>
-                </div>
-            </div>
-        </article>
-
-
-        <!-- PRODUCT 3 -->
-        <article class="food-card">
-            <div class="food-image">
-                <img
-                    src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"
-                    alt="Cheese food"
-                >
-                <span class="food-tag">NEW FLAVOR</span>
-            </div>
-
-            <div class="food-info">
-                <span class="food-category">SPECIAL SERIES</span>
-                <h3>Cheese Delight</h3>
-                <p>Sentuhan keju dengan cita rasa lembut dan istimewa.</p>
-
-                <div class="food-bottom">
-                    <strong>Rp18.000</strong>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Aliqaa%2C%20saya%20ingin%20pesan%20Cheese%20Delight" class="order-btn">Order ↗</a>
-                </div>
-            </div>
-        </article>
-
-    </div>
-
-    <p class="menu-note">
-        * Nama produk, foto, dan harga di atas merupakan contoh
-        yang bisa kamu sesuaikan dengan produk asli Aliqaa.
-    </p>
-
-</section>
-
-
-<!-- ABOUT -->
-<section class="about-section" id="about">
-
-    <div class="about-image">
-        <img
-            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
-            alt="Food preparation"
-        >
-        <div class="image-caption">
-            <span>✦</span> A taste worth remembering.
         </div>
+    </section>
+
+
+    <div class="marquee">
+        <div>DELICIOUS FOOD ✦ RICH FLAVORS ✦ MADE WITH LOVE ✦ DELICIOUS FOOD ✦</div>
     </div>
 
-    <div class="about-content">
 
-        <span class="eyebrow">OUR STORY</span>
+    <!-- MENU PRODUK -->
+    <section class="menu-section" id="menu">
 
-        <h2>
-            More Than Food,<br>
-            It's an <span>Experience.</span>
-        </h2>
+        <div class="section-heading">
+            <span class="eyebrow">TASTE THE DIFFERENCE</span>
+            <h2>Our Special <span>Menu.</span></h2>
+            <p>Pilih makanan, rasa, dan level pedas favoritmu!</p>
+        </div>
 
-        <p>
-            Aliqaa hadir untuk memberikan pengalaman rasa
-            yang menyenangkan melalui aneka pilihan makanan
-            dengan berbagai varian rasa.
+        <div class="menu-grid">
+
+            <!-- PRODUK 1 -->
+            <article class="food-card">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="Spicy Original">
+                    <span class="food-tag">BEST SELLER</span>
+                </div>
+
+                <div class="food-info">
+                    <span class="food-category">SPICY SERIES</span>
+                    <h3>Spicy Original</h3>
+                    <p>Perpaduan rasa gurih dengan sensasi pedas yang nikmat.</p>
+                    <strong class="price">Rp15.000</strong>
+
+                    <label>Varian rasa</label>
+                    <select class="flavor-select">
+                        <option>Original</option>
+                        <option>Balado</option>
+                        <option>BBQ</option>
+                        <option>Keju</option>
+                    </select>
+
+                    <label>Level pedas</label>
+                    <select class="spicy-select">
+                        <option>Level 0 - Original</option>
+                        <option>Level 1 - Mild</option>
+                        <option>Level 2 - Medium</option>
+                        <option>Level 3 - Extra spicy</option>
+                    </select>
+
+                    <button class="add-btn" onclick="addProduct(this, 'Spicy Original', 15000)">
+                        + Tambahkan ke Keranjang
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PRODUK 2 -->
+            <article class="food-card">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700" alt="Original Savory">
+                    <span class="food-tag gold-tag">FAVORITE</span>
+                </div>
+
+                <div class="food-info">
+                    <span class="food-category">SAVORY SERIES</span>
+                    <h3>Original Savory</h3>
+                    <p>Rasa gurih yang lezat untuk menemani setiap suasana.</p>
+                    <strong class="price">Rp15.000</strong>
+
+                    <label>Varian rasa</label>
+                    <select class="flavor-select">
+                        <option>Original</option>
+                        <option>Balado</option>
+                        <option>BBQ</option>
+                        <option>Keju</option>
+                    </select>
+
+                    <label>Level pedas</label>
+                    <select class="spicy-select">
+                        <option>Level 0 - original</option>
+                        <option>Level 1 - Mild</option>
+                        <option>Level 2 - Medium</option>
+                        <option>Level 3 - Extra spicy</option>
+                    </select>
+
+                    <button class="add-btn" onclick="addProduct(this, 'Original Savory', 15000)">
+                        + Tambahkan ke Keranjang
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PRODUK 3 -->
+            <article class="food-card">
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700" alt="Cheese Delight">
+                    <span class="food-tag">NEW FLAVOR</span>
+                </div>
+
+                <div class="food-info">
+                    <span class="food-category">SPECIAL SERIES</span>
+                    <h3>Cheese Delight</h3>
+                    <p>Sentuhan keju dengan cita rasa lembut dan istimewa.</p>
+                    <strong class="price">Rp18.000</strong>
+
+                    <label>Varian rasa</label>
+                    <select class="flavor-select">
+                        <option>Original</option>
+                        <option>Balado</option>
+                        <option>BBQ</option>
+                        <option>Keju</option>
+                    </select>
+
+                    <label>Level pedas</label>
+                    <select class="spicy-select">
+                        <option>Level 0 - original</option>
+                        <option>Level 1 - Mild</option>
+                        <option>Level 2 - Medium</option>
+                        <option>Level 3 - Extra spicy</option>
+                    </select>
+
+                    <button class="add-btn" onclick="addProduct(this, 'Cheese Delight', 18000)">
+                        + Tambahkan ke Keranjang
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="menu-note">
+            * Produk dan harga masih berupa contoh. Silakan sesuaikan dengan produk Aliqaa.
         </p>
 
-        <p>
-            Kami percaya bahwa makanan bukan hanya tentang
-            rasa, tetapi juga tentang kebahagiaan yang tercipta
-            dari setiap momen.
-        </p>
+    </section>
 
-        <a href="#contact" class="btn-primary">Get in Touch ↗</a>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900" alt="Food preparation">
+        </div>
+
+        <div class="about-content">
+            <span class="eyebrow">OUR STORY</span>
+            <h2>More Than Food,<br>It's an <span>Experience.</span></h2>
+
+            <p>
+                Aliqaa hadir untuk memberikan pengalaman rasa
+                yang menyenangkan melalui aneka pilihan makanan
+                dengan berbagai varian rasa.
+            </p>
+
+            <p>
+                Kami percaya bahwa makanan bukan hanya tentang
+                rasa, tetapi juga tentang kebahagiaan dalam setiap momen.
+            </p>
+
+            <a href="#contact" class="btn-primary">Get in Touch ↗</a>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+        <span class="eyebrow">LET'S MAKE IT DELICIOUS</span>
+        <h2>Good Food, <span>Good Mood.</span></h2>
+        <p>Temukan rasa favoritmu dan pesan sekarang!</p>
+        <button class="btn-primary" onclick="showCart()">Open My Cart ↗</button>
+    </section>
+
+</main>
+
+
+<!-- HALAMAN KERANJANG -->
+<main id="cart-page" class="cart-page" hidden>
+
+    <div class="cart-heading">
+        <span class="eyebrow">YOUR SHOPPING BAG</span>
+        <h1>My <span>Cart.</span></h1>
+        <p>Periksa pesananmu sebelum melanjutkan checkout.</p>
+    </div>
+
+    <button class="back-btn" onclick="showHome()">
+        ← Continue Shopping
+    </button>
+
+    <div class="cart-layout">
+
+        <section class="cart-items-section">
+            <div class="cart-items-title">
+                <h2>Your Items</h2>
+                <span id="item-total">0 items</span>
+            </div>
+
+            <div id="cart-items"></div>
+
+            <div id="empty-cart" class="empty-cart">
+                <div>🛍️</div>
+                <h3>Your cart is empty</h3>
+                <p>Belum ada makanan yang kamu pilih.</p>
+                <button class="btn-primary" onclick="showHome()">
+                    Explore Menu
+                </button>
+            </div>
+        </section>
+
+
+        <aside class="summary-card">
+            <h2>Order Summary</h2>
+
+            <div class="summary-line">
+                <span>Total produk</span>
+                <span id="summary-qty">0</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <strong id="subtotal">Rp0</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+                <span>Total pembayaran</span>
+                <strong id="grand-total">Rp0</strong>
+            </div>
+
+            <label for="customer-name">Nama pemesan</label>
+            <input id="customer-name" type="text" placeholder="Masukkan nama kamu">
+
+            <label for="customer-address">Alamat pengiriman</label>
+            <textarea id="customer-address" placeholder="Masukkan alamat lengkap"></textarea>
+
+            <label for="customer-note">Catatan pesanan</label>
+            <textarea id="customer-note" placeholder="Contoh: jangan terlalu pedas (opsional)"></textarea>
+
+            <button id="checkout-btn" class="checkout-btn" onclick="checkout()">
+                Checkout via WhatsApp ↗
+            </button>
+
+            <p class="secure-note">♡ Thank you for choosing Aliqaa.</p>
+        </aside>
 
     </div>
 
-</section>
-
-
-<!-- FLAVOR SECTION -->
-<section class="flavor-section">
-
-    <div class="section-heading">
-        <span class="eyebrow">FIND YOUR FAVORITE</span>
-        <h2>Choose Your <span>Flavor.</span></h2>
-        <p>Setiap rasa punya cerita tersendiri.</p>
-    </div>
-
-    <div class="flavor-grid">
-
-        <div class="flavor-item">
-            <div class="flavor-icon">🌶️</div>
-            <h3>Spicy</h3>
-            <p>Untuk pecinta sensasi pedas.</p>
-        </div>
-
-        <div class="flavor-item">
-            <div class="flavor-icon">🧀</div>
-            <h3>Cheesy</h3>
-            <p>Lembut, gurih, dan creamy.</p>
-        </div>
-
-        <div class="flavor-item">
-            <div class="flavor-icon">🍯</div>
-            <h3>Sweet</h3>
-            <p>Manis dengan sentuhan istimewa.</p>
-        </div>
-
-        <div class="flavor-item">
-            <div class="flavor-icon">✨</div>
-            <h3>Original</h3>
-            <p>Rasa klasik yang selalu disukai.</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-
-    <span class="eyebrow">LET'S MAKE IT DELICIOUS</span>
-
-    <h2>Good Food, <span>Good Mood.</span></h2>
-
-    <p>
-        Sudah menemukan rasa favoritmu?
-        Yuk, pesan sekarang dan nikmati kelezatan Aliqaa!
-    </p>
-
-    <a
-        href="https://wa.me/6281234567890?text=Halo%20Aliqaa%2C%20saya%20ingin%20memesan%20produk"
-        class="btn-primary"
-    >
-        Order via WhatsApp ↗
-    </a>
-
-</section>
+</main>
 
 
 <!-- FOOTER -->
 <footer class="footer">
-
     <div class="footer-top">
         <div>
-            <a href="#home" class="logo">aliqaa<span>.</span></a>
+            <a href="#" class="logo" onclick="showHome()">aliqaa<span>.</span></a>
             <p>One Taste, Endless Flavor.</p>
         </div>
 
         <div class="footer-links">
-            <a href="#home">Home</a>
-            <a href="#menu">Menu</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#home" onclick="showHome()">Home</a>
+            <a href="#menu" onclick="showHome()">Menu</a>
+            <a href="#about" onclick="showHome()">About</a>
+            <a href="#contact" onclick="showHome()">Contact</a>
         </div>
     </div>
 
     <div class="footer-bottom">
-        <p>© 2026 LILINOVA Food. All Rights Reserved.</p>
+        <p>© 2026 Aliqaa Food. All Rights Reserved.</p>
         <p>Made with ♡ for food lovers.</p>
     </div>
-
 </footer>
+
+
+<!-- JAVASCRIPT KERANJANG -->
+<script>
+
+    // GANTI DENGAN NOMOR WHATSAPP TOKO
+    const WHATSAPP_NUMBER = "6282228016082";
+
+    // Memuat keranjang dari penyimpanan browser
+    let cart = JSON.parse(localStorage.getItem("aliqaaCart")) || [];
+
+    const rupiah = (number) => {
+        return new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            maximumFractionDigits: 0
+        }).format(number);
+    };
+
+    function saveCart() {
+        localStorage.setItem("aliqaaCart", JSON.stringify(cart));
+        updateCart();
+    }
+
+    // Tambahkan produk
+    function addProduct(button, name, price) {
+
+        const card = button.closest(".food-card");
+
+        const flavor = card.querySelector(".flavor-select").value;
+        const spicy = card.querySelector(".spicy-select").value;
+
+        const key = name + "|" + flavor + "|" + spicy;
+
+        const existing = cart.find(item => item.key === key);
+
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({
+                key: key,
+                name: name,
+                price: price,
+                flavor: flavor,
+                spicy: spicy,
+                qty: 1
+            });
+        }
+
+        saveCart();
+
+        button.textContent = "✓ Berhasil ditambahkan!";
+
+        setTimeout(() => {
+            button.textContent = "+ Tambahkan ke Keranjang";
+        }, 1200);
+    }
+
+
+    // Tambah atau kurangi jumlah
+    function changeQty(index, amount) {
+
+        cart[index].qty += amount;
+
+        if (cart[index].qty <= 0) {
+            cart.splice(index, 1);
+        }
+
+        saveCart();
+    }
+
+
+    // Hapus produk
+    function removeProduct(index) {
+        cart.splice(index, 1);
+        saveCart();
+    }
+
+
+    // Hitung total
+    function getTotal() {
+        return cart.reduce((sum, item) => {
+            return sum + item.price * item.qty;
+        }, 0);
+    }
+
+
+    // Update seluruh tampilan keranjang
+    function updateCart() {
+
+        const container = document.getElementById("cart-items");
+        const empty = document.getElementById("empty-cart");
+
+        const count = cart.reduce((sum, item) => sum + item.qty, 0);
+        const total = getTotal();
+
+        document.getElementById("cart-count").textContent = count;
+        document.getElementById("item-total").textContent = count + " items";
+        document.getElementById("summary-qty").textContent = count;
+        document.getElementById("subtotal").textContent = rupiah(total);
+        document.getElementById("grand-total").textContent = rupiah(total);
+
+        if (cart.length === 0) {
+            container.innerHTML = "";
+            empty.hidden = false;
+            return;
+        }
+
+        empty.hidden = true;
+
+        container.innerHTML = cart.map((item, index) => `
+            <div class="cart-item">
+
+                <div class="cart-item-icon">🍽️</div>
+
+                <div class="cart-item-info">
+                    <h3>${escapeHTML(item.name)}</h3>
+                    <p>Rasa: ${escapeHTML(item.flavor)}</p>
+                    <p>${escapeHTML(item.spicy)}</p>
+                    <strong>${rupiah(item.price * item.qty)}</strong>
+                </div>
+
+                <div class="cart-actions">
+
+                    <div class="quantity-control">
+                        <button onclick="changeQty(${index}, -1)">−</button>
+                        <span>${item.qty}</span>
+                        <button onclick="changeQty(${index}, 1)">+</button>
+                    </div>
+
+                    <button class="remove-btn" onclick="removeProduct(${index})">
+                        Hapus
+                    </button>
+
+                </div>
+
+            </div>
+        `).join("");
+    }
+
+
+    // Mencegah teks input ditafsirkan sebagai HTML
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+
+    // Berpindah halaman
+    function showCart() {
+        document.getElementById("home-page").hidden = true;
+        document.getElementById("cart-page").hidden = false;
+
+        updateCart();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    function showHome() {
+        document.getElementById("cart-page").hidden = true;
+        document.getElementById("home-page").hidden = false;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    // Checkout WhatsApp
+    function checkout() {
+
+        if (cart.length === 0) {
+            alert("Keranjang masih kosong!");
+            return;
+        }
+
+        const name = document.getElementById("customer-name").value.trim();
+        const address = document.getElementById("customer-address").value.trim();
+        const note = document.getElementById("customer-note").value.trim();
+
+        if (!name || !address) {
+            alert("Mohon isi nama dan alamat pengiriman terlebih dahulu.");
+            return;
+        }
+
+        let message = "Halo Aliqaa Food! Saya ingin memesan:\n\n";
+
+        cart.forEach((item, index) => {
+            message += `${index + 1}. ${item.name}\n`;
+            message += `   Rasa: ${item.flavor}\n`;
+            message += `   Pedas: ${item.spicy}\n`;
+            message += `   Jumlah: ${item.qty}\n`;
+            message += `   Harga: ${rupiah(item.price * item.qty)}\n\n`;
+        });
+
+        message += "--------------------------\n";
+        message += `TOTAL: ${rupiah(getTotal())}\n\n`;
+        message += `Nama: ${name}\n`;
+        message += `Alamat: ${address}\n`;
+        message += `Catatan: ${note || "-"}\n\n`;
+        message += "Terima kasih!";
+
+        const whatsappURL =
+            "https://wa.me/" +
+            WHATSAPP_NUMBER +
+            "?text=" +
+            encodeURIComponent(message);
+
+        window.open(whatsappURL, "_blank");
+    }
+
+
+    // Jalankan saat halaman dibuka
+    updateCart();
+
+</script>
 
 </body>
 </html>
